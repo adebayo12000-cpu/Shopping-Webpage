@@ -1,0 +1,408 @@
+<DOCTYPE>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <title>PracticeDesign</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="description" content="">
+        <meta name="author" content="valid">
+
+        
+    <style>
+        *{
+            box-sizing: border-box;
+        }
+        
+        @font-face {
+            font-family: 'RubikGlitch';
+            src: url('Fonts/RubikGlitch-Regular.ttf') format('truetype');
+            font-weight: normal; 
+            font-style: normal;
+        }
+        @font-face {
+            font-family: Oswald;
+            src: url('Fonts/Oswald-VariableFont_wght.ttf');
+
+        }
+        @font-face{
+            font-family: Montserrat;
+            src: url('Fonts/Montserrat-VariableFont_wght.ttf');
+        }
+        @font-face{
+            font-family: Oi;
+            src: url('Fonts/Oi-Regular.ttf');
+        }
+        @font-face{
+            font-family: JimNightshade;
+            src: url('Fonts/JimNightshade-Regular.ttf');
+        }
+        @font-face{
+            font-family: DMSans;
+            src: url('Fonts/DMSans-VariableFont_opsz,wght.ttf');
+        }
+        
+
+
+
+    *{
+        box-sizing: border-box;
+        margin: 0;
+        }
+    html{
+            scroll-snap-type: y mandatory;
+            overflow-y: scroll;
+            height: 100%;
+        }
+    body{
+            margin: 0;
+            background-color: rgb(254, 236, 212);
+            height: 100%;
+        }
+    header{
+            scroll-snap-align: start;
+            min-height: 100vh;
+          }
+    section{
+                scroll-snap-align: start;
+                min-height: 100vh;
+            }
+    .first-dashboard{
+                        display: grid;
+                        /* background-color: purple; */
+                        grid-template-columns: 1fr 1fr;
+                        grid-template-rows: 7rem 1fr ;
+                        /* height: 100vh; */
+                        grid-template-areas: 
+                        "navbar navbar"
+                        "welcome-text intro-pic"
+                        ;
+                    }
+        
+    .navbar{
+                display: flex;
+                grid-area: navbar;
+                background-color: aliceblue;
+                justify-content: space-between;
+                align-items: center;
+                z-index: 100;
+                padding: 0 2rem;
+                position: fixed;
+                top: 0;
+                height: 7rem; width: 100%;
+            }
+    .web-icon{
+                display: flex;
+                /* margin-left: 52px; */
+                flex-shrink: 1;
+                background-color: aqua;
+            }
+    .web-icon img{
+                display: flex;
+                width: 6.5rem;
+                flex-direction: row;
+                }
+    .nav-links{
+                display: flex;
+                gap: 19px;
+                align-items: center;
+                margin-right: 49px;
+              }
+    .nav-links a{
+                    font-size: 27px;
+                    text-decoration: none;
+                }
+    .LogIn a{
+            background-color: black; color: white;
+            font-size: 27px; padding: 12px;
+            text-decoration: none;
+            font-family: 'DMSans', sans-serif;
+            border-radius: 34px;
+          }
+    .SignIn{
+            font-size: 27px;
+            text-decoration: none;
+            font-family: 'DMSans';
+            }
+            
+    .welcome-text{
+                    display: grid;
+                    grid-area: welcome-text;
+                    font-family: rUBIKgLITCH;
+                    font-size: clamp(1.5rem, 4vw, 3.5rem);
+                    letter-spacing: 10px;
+                    margin-right: 96px; margin-top: 52px;
+                    /* background-color: orange; */
+                }
+    @keyframes fadeIN {
+        0% {opacity: 0; transform: translateY(30px);}
+        50% {}
+        100% {opacity: 1; transform: translateY(0);}
+                      }
+    .text-group{
+                    display: flex;
+                    flex-direction: column;
+                    gap: 2.5rem; align-items: flex-end;
+                    animation: fadeIN 3s ease forwards;
+               }
+    .shopNow{
+                display: flex;
+                background-color: black;
+                color: white;
+                text-decoration: none;
+                padding: 1.2rem 2.1rem;
+                border-radius: 30px;
+                font-family: 'Montserrat', sans-serif;
+                font-weight: bold;
+                margin-top: 2rem;
+                font-size: 1.2rem;
+                transition: transform 2s ease;
+                width: 16rem;
+                justify-content: flex-start;
+            }
+    .shopNow:hover{
+                        transform: scale(1.20);
+                   }
+
+    .intro-pic{
+                /* background-color: blue; */
+                display: grid;
+                grid-area: intro-pic;
+            }
+    .intro-pic img{
+                    width: 100%;
+                    height: 100vh;
+                    border-end-end-radius: 34px;
+                    border-style: double;
+                    border-top-left-radius: 34px;
+                    object-fit: cover;
+                  }
+
+
+    .second-dashboard{
+        display: grid;
+        /* background-color: aquamarine; */
+        min-height: 100vh;
+        max-width: 100vw;
+        overflow-x: hidden;
+        padding-top: 2em;
+        grid-template-columns: 1fr 1fr 1fr;
+        grid-template-rows: 4rem 700px;
+        gap: 10px;
+        grid-template-areas: 
+        "text text text"
+        "image1 image2 image3"
+        /* "info1 info2 info3" */
+        ;
+    }  
+    
+    .text{
+            grid-area: text;
+            /* background-color: white; */
+            display: grid;
+        }
+    .text h2{
+                font-family: Oswald;
+                font-size: 40px;
+            }
+    
+    .image1{
+                grid-area: image1;
+                object-fit: contain;
+                background-color: red;
+                position: relative;
+                overflow: hidden;
+           }
+    .image1 img{
+                    width: 100%;
+                    height: 100%;
+                    object-fit: cover;
+                    transition: transform 2s ease-in;
+               }
+    .image1:hover{
+                    transform: scale(1.04);
+                 }
+    .image2{
+                grid-area: image2;
+                background-color: red;
+                position: relative;
+                overflow: hidden;
+           }
+    .image2 img{
+                    width: 100%;
+                    height: 100%;
+                    object-fit: cover;
+               }
+    .image2:hover{
+                    transform: scale(1.04);
+                 }
+    .image3{
+                grid-area: image3;
+                background-color: red;
+                position: relative;
+                overflow: hidden;
+           }
+    .image3 img{
+                    width: 100%;
+                    height: 100%;
+                    object-fit: cover;
+               }
+    .image3:hover{
+                    transform: scale(1.04);
+                 }
+
+    .info1{
+            grid-area: info1;
+            background-color: rgb(34, 183, 146);
+            font-family: montserrat;
+            display: flex;
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            padding: 15px 10px;
+            border-radius: 8px;
+            writing-mode: vertical-lr;
+            text-orientation: upright;
+          }
+    .info1 a{
+                color: black;
+                font-weight: bold; font-size: larger;
+                text-decoration: none;
+                letter-spacing: 4px;
+            }
+    .info2{
+            grid-area: info2;
+            background-color: rgb(34, 183, 146);
+            font-family: montserrat;
+            display: flex;
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            padding: 15px 10px;
+            border-radius: 8px;
+            writing-mode: vertical-lr;
+            text-orientation: upright;
+          }
+    .info2 a{
+               color: black;
+               font-weight: bold; font-size: larger; 
+               text-decoration: none;
+               letter-spacing: 4px;
+            }
+    .info3{
+            grid-area: info3;
+            background-color: rgb(34, 183, 146);
+            font-family: montserrat;
+            display: flex;
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            padding: 15px 10px;
+            border-radius: 8px;
+            writing-mode: vertical-lr;
+            text-orientation: upright;
+          }
+    .info3 a{
+                color: black;
+                font-weight: bold; font-size: larger;
+                text-decoration: none;
+                letter-spacing: 4px;
+            }
+        
+    @media (max-width: 768px) {
+                                .first-dashboard {
+                                                    grid-template-columns: 1fr;
+                                                    grid-template-rows: 7rem auto auto;
+                                                    height: auto;
+                                                    grid-template-areas:
+                                                        "navbar"
+                                                        "welcome-text"
+                                                        "intro-pic";  
+                                                 }
+
+                                .welcome-text {
+                                                font-size: clamp(1.2rem, 6vw, 2.5rem);
+                                                margin: 2rem;
+                                                text-align: center;
+                                              }
+
+                                .text-group {
+                                                align-items: center;
+                                            }
+
+                                .intro-pic img{
+                                                height: 50vh;
+                                            }
+                                  }
+    </style>
+<body>
+
+<header class="first-dashboard">
+    <div class="navbar">
+        <div class="web-icon">
+            <img src="Pictures/Menu.png" alt="">
+            <img src="Pictures/VANS.png" alt="" style="width: 14rem;">
+        </div>
+        <div class="nav-links">
+            <span class="SignIn"><a href="">Sign In</a></span>
+            <span class="LogIn"><a href="">Log In</a></span>
+        
+        </div>
+    </div>
+    
+    <div class="welcome-text">
+        <span class="text-group">
+            <h2 style="color: red;">EVERYONE</h2>
+            <h2 style="color: white;">WANTS</h2>
+            <h2 style="color: red;">JUST</h2> 
+            <h2>>A</h2>
+            <h2 style="color: red;">PAIR</h2>
+        </span>
+            <a href="" class="shopNow">Shop Now</a>
+    </div>
+     <div class="intro-pic">
+        <img src="Pictures/NIKE.png" alt="">
+    </div>
+
+</header>
+<section class="second-dashboard">
+    <div class="text">
+        <h2>What Are You Shopping For?</h2>
+    </div>
+
+    <!-- <div class="image-dashboard"> -->
+        <div class="image1">
+            <img src="Pictures/WOMEN.png" alt="">
+
+            <div class="info1">
+            <a href="">WOMEN</a>
+        </div>
+        </div>
+        <div class="image2">
+            <img src="Pictures/MEN.png" alt="">
+            <div class="info2">
+            <a href="">MEN</a>   
+        </div>
+        </div>
+        <div class="image3">
+            <img src="Pictures/KID.png" alt="">
+
+            <div class="info3">
+            <a href="">KID</a>
+        </div>
+
+        </div>
+        <!-- style="height: 120%; margin-top: -33;" -->
+    <!-- </div> -->
+
+       
+        
+        
+
+</section>
+
+
+
+
+
+</body>
+</html>
